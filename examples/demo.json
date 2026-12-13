@@ -1,0 +1,35 @@
+{
+  "scoreboard": {
+    "events": [
+      {
+        "status": {"type": {"state": "post", "description": "Final"}},
+        "competitions": [{"competitors": [
+          {"homeAway": "away", "team": {"displayName": "Marsh Rovers"}, "score": "1"},
+          {"homeAway": "home", "team": {"displayName": "Northbridge FC"}, "score": "2"}
+        ]}]
+      },
+      {
+        "date": "2027-03-17T20:00Z",
+        "status": {"type": {"state": "pre"}},
+        "competitions": [{"competitors": [
+          {"homeAway": "home", "team": {"displayName": "Orchard City"}},
+          {"homeAway": "away", "team": {"displayName": "Northbridge FC"}}
+        ]}]
+      }
+    ]
+  },
+  "standings": {
+    "standings": [{"name": "League phase", "entries": [
+      {"team": {"displayName": "Northbridge FC"}, "stats": [{"name": "points", "value": 13}, {"name": "rank", "value": 1}]},
+      {"team": {"displayName": "Marsh Rovers"}, "stats": [{"name": "rank", "value": 2}, {"name": "points", "value": 10}]}
+    ]}]
+  },
+  "teams": {
+    "sports": [{"leagues": [{"teams": [{"team": {
+      "displayName": "Northbridge FC", "abbreviation": "NBR", "links": [{"href": "https://example.org/northbridge"}]
+    }}]}]}]
+  },
+  "news": {
+    "articles": [{"headline": "Northbridge edge past Rovers", "links": {"web": {"href": "https://example.org/report"}}}]
+  }
+}

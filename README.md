@@ -1,69 +1,73 @@
-Bot hosted in: https://replit.com/~
+# futboT
 
-# ⚽ UEFA Champions League Teams API
+Check a Champions League score or find the next fixture without leaving Discord.
+Five text commands turn ESPN data into short replies. You can try the same
+formatters locally without a Discord account, credentials or network access.
 
-This project uses the **ESPN API** to fetch **UEFA Champions League (UCL) teams** for the current season. The API provides real-time team data without requiring an API key.
+## Try all five commands offline
 
-## 📌 API Endpoint
+Use Python 3.13 from the repository root:
 
-Base URL: http://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams
+```sh
+python3 futbot.py --demo
+```
 
-## 📌 How It Works
+Here are three replies from the [fictional matchday](examples/demo.json), rendered
+as they would read in chat. These are not live results.
 
-1. Sends a `GET` request to the ESPN API.
-2. Extracts **team names**, **abbreviations**, and **official links**.
-3. Formats the data for easy use in a Discord bot or web app.
+> **!ucl_scores**<br>
+> Northbridge FC **2–1** Marsh Rovers · Final
+>
+> **!ucl_fixtures**<br>
+> Orchard City vs Northbridge FC · 2027-03-17T20:00Z
+>
+> **!ucl_standings**<br>
+> **League phase**<br>
+> 1. Northbridge FC · 13 pts<br>
+> 2. Marsh Rovers · 10 pts
 
-## 📌 Example API Response (JSON)
-```json
-{
-    "sports": [
-        {
-            "leagues": [
-                {
-                    "teams": [
-                        {
-                            "team": {
-                                "id": "359",
-                                "displayName": "Arsenal",
-                                "abbreviation": "ARS",
-                                "links": [
-                                    {
-                                        "href": "https://www.espn.com/soccer/club/_/id/359/arsenal"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "team": {
-                                "id": "86",
-                                "displayName": "Real Madrid",
-                                "abbreviation": "RMA",
-                                "links": [
-                                    {
-                                        "href": "https://www.espn.com/soccer/club/_/id/86/real-madrid"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
-}
+| Command | What you get |
+| --- | --- |
+| `!ucl_scores` | In-progress and final matches, home team first |
+| `!ucl_fixtures` | Scheduled matches with the feed's kickoff timestamps |
+| `!ucl_standings` | Rankings and points when the feed identifies both by name |
+| `!ucl_team_stats Northbridge` | First case-insensitive name match, abbreviation and link if supplied. This is a team lookup, not a player statistics feed. |
+| `!ucl_news` | Up to five headlines with links where available |
 
-🔄 Updated Discord Bot: Integrated UCL Live Scores, Fixtures, Standings, Team Stats & News
+## Run in a private test server
 
-- Added `!ucl_scores`: Fetches live Champions League match updates.
-- Added `!ucl_fixtures`: Retrieves upcoming UCL match schedules.
-- Added `!ucl_standings`: Displays current UCL group standings.
-- Added `!ucl_team_stats <team>`: Shows stats for a specific UCL team.
-- Added `!ucl_news`: Fetches the latest Champions League news.
-- Improved error handling for missing API data.
-- Ensured environment variables are correctly handled.
-- Optimized message formatting for better Discord readability.
+1. Clone `https://github.com/JuusBocks/futboT.git` and enter `futboT`.
+2. Create a fresh virtual environment and install the runtime dependencies:
 
-🚀 Now the bot provides real-time UEFA Champions League updates directly in Discord! ⚽🔥
+   ```sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   ```
 
+   On Windows PowerShell, use `py -3.13 -m venv .venv` then
+   `.\.venv\Scripts\Activate.ps1` before the install command.
 
+3. In your Discord bot settings, enable **Message Content Intent** for the
+   prefix commands. Give the bot permission to view and send messages in the
+   intended channel.
+4. Supply the bot token as `TOKEN` through the process environment or your
+   service's secret manager. No file named `.env` is loaded automatically.
+   Never commit or print a token.
+5. Run `python futbot.py`. Try `!ucl_news` in that channel.
+
+## Verify a change
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The formatter tests run on the standard library. With the dependencies installed,
+the adapter tests also register the real commands but replace HTTP and message
+delivery with local test doubles. No bot token is needed.
+
+[scoreboard.py](scoreboard.py) isolates the feed mapping and message splitting
+from [futbot.py](futbot.py), which handles Discord and asynchronous HTTPS.
+Requests time out after ten seconds. Missing fields and changed feed schemas can
+limit coverage. An offline pass verifies the examples, **not** live feed availability
+or Discord permissions.

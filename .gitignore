@@ -1,0 +1,10 @@
+# A developer's interpreter and response dumps are local, not source.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+output.txt
+.env
+.env.*
+!.env.example
+.DS_Store
